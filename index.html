@@ -80,14 +80,16 @@ nav {
 
 .nav-logo {
   font-family: 'Bebas Neue', sans-serif;
-  font-size: 22px;
+  font-size: 24px;
   letter-spacing: 0.08em;
   color: var(--accent);
+  text-decoration: none;
   justify-self: start;
   display: flex;
   align-items: center;
   transform: translateY(1px);
 }
+
 
 .nav-links {
   display: flex;
@@ -936,7 +938,9 @@ a.case-cta-btn {
 
 <!-- NAVIGATION (MOBILE TOO) -->
 <nav>
-  <div class="nav-logo">AMPL Labs</div>
+  <div class="nav-logo">
+    <a href="https://ampllabs.org/" class="nav-logo" aria-label="AMPL Labs home">AMPL Labs</a>
+  </div>
 
   <ul class="nav-links">
     <li><a href="#about" data-i18n="nav.mission"></a></li>
