@@ -472,7 +472,7 @@ nav {
 }
 
 .case-featured-content {
-  padding: 48px;
+  padding: 36px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -575,6 +575,59 @@ nav {
   .case-card.soon:hover { border-color: var(--border); }
   .case-card.soon::after { display: none; }
   .case-soon-label { letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.5; }
+
+  /* Featured workshop: alternate visual and content placement */
+
+  .case-featured--reverse .case-featured-visual {
+    order: 2;
+    border-right: none;
+    border-left: 1px solid var(--border);
+  }
+
+  .case-featured--reverse .case-featured-content {
+    order: 1;
+  }
+
+  #featured-workshop {
+  margin-top: 0px;
+  cursor: default;
+}
+
+#featured-workshop-visual-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+#featured-workshop-visual-link video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  object-fit: cover;
+}
+
+/* Featured video */
+
+.case-featured-visual video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  object-fit: cover;
+}
+
+/* Featured CTA can be a link or a button */
+
+a.case-cta-btn {
+  display: inline-block;
+  text-decoration: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: inherit;
+  text-align: center;
+  white-space: nowrap;
+}
 
 /*  Update capture modal to make it scrollable on small screens*/
 
@@ -771,6 +824,19 @@ nav {
     .cases-grid { grid-template-columns: 1fr; }
     .case-card.s7, .case-card.s5, .case-card.s6, .case-card.s4 { grid-column: span 1; }
     
+    .case-featured--reverse .case-featured-visual {
+        order: 0;
+        border-left: none;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .case-featured--reverse .case-featured-content {
+        order: 0;
+      }
+
+      .case-featured-visual video {
+        min-height: 200px;
+      }
     .case-footer,
     .case-featured-footer {
       flex-direction: column;
@@ -1038,7 +1104,7 @@ nav {
     there is no matching Apps Script caseStudyId yet. Leave it as a contact/
     sales path for now instead of sending a broken request.
   -->
-  <div class="case-card s12 fade-up" onclick="document.getElementById('contact').scrollIntoView({ behavior: 'smooth' })">
+<!--   <div class="case-card s12 fade-up" onclick="document.getElementById('contact').scrollIntoView({ behavior: 'smooth' })">
     <div>
       <div class="case-num">04</div>
       <div class="case-tags" id="card-workshop-tags"></div>
@@ -1049,7 +1115,40 @@ nav {
       <span class="case-year" id="card-workshop-year"></span>
       <button class="case-get-btn" onclick="event.stopPropagation(); document.getElementById('contact').scrollIntoView({ behavior: 'smooth' })" id="card-workshop-cta"></button>
     </div>
+  </div> -->
+
+  <div class="case-featured case-featured--reverse fade-up" id="featured-workshop">
+  <div class="case-featured-visual">
+    <a id="featured-workshop-visual-link" href="#">
+      <video
+        id="featured-workshop-video"
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        aria-hidden="true"
+      ></video>
+    </a>
   </div>
+
+  <div class="case-featured-content">
+    <div>
+      <div class="case-featured-badge" id="featured-workshop-badge"></div>
+      <div class="case-tags" id="featured-workshop-tags"></div>
+      <h3 class="case-featured-title" id="featured-workshop-title"></h3>
+      <p class="case-featured-desc" id="featured-workshop-desc"></p>
+    </div>
+
+    <div class="case-featured-footer">
+      <span class="case-featured-year" id="featured-workshop-year"></span>
+      <a
+        class="case-cta-btn"
+        id="featured-workshop-cta"
+        href="#"
+      ></a>
+    </div>
+  </div>
+</div>
 
 </section>
 
@@ -1269,9 +1368,69 @@ function renderCaseStudyCards(lang) {
     if (cta) cta.textContent = item.card.cta[lang] || item.card.cta.en;
   };
 
+  const renderFeaturedWorkshop = () => {
+  const item = cases.workshop;
+  if (!item || !item.card) return;
+
+  const card = item.card;
+
+  const video = document.getElementById('featured-workshop-video');
+  if (video && item.image && video.getAttribute('src') !== item.image) {
+    video.src = item.image;
+    video.load();
+
+    // Respect reduced-motion preferences.
+    const reduceMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    if (!reduceMotion) {
+      video.play().catch(() => {});
+    }
+  }
+
+  const badge = document.getElementById('featured-workshop-badge');
+  if (badge) {
+    badge.textContent = card.badge[lang] || card.badge.en;
+  }
+
+  renderTags(
+    'featured-workshop-tags',
+    card.tags[lang] || card.tags.en
+  );
+
+  const title = document.getElementById('featured-workshop-title');
+  if (title) {
+    title.textContent = item.title[lang] || item.title.en;
+  }
+
+  const desc = document.getElementById('featured-workshop-desc');
+  if (desc) {
+    desc.textContent = card.desc[lang] || card.desc.en;
+  }
+
+  const year = document.getElementById('featured-workshop-year');
+  if (year) {
+    year.textContent = card.year[lang] || card.year.en;
+  }
+
+  const cta = document.getElementById('featured-workshop-cta');
+  const visualLink = document.getElementById('featured-workshop-visual-link');
+
+  if (cta) {
+    cta.textContent = card.cta[lang] || card.cta.en;
+    cta.href = item.url[lang] || item.url.en;
+  }
+
+  if (visualLink) {
+  visualLink.href = item.url[lang] || item.url.en;
+  }
+};
+
+
   renderStandardCard('sammelsucht');
   renderStandardCard('loot-merch');
-  renderStandardCard('workshop');
+  renderFeaturedWorkshop();
 }
 
 function renderGDPR(lang) {

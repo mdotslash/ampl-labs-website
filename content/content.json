@@ -278,25 +278,34 @@
     },
     "workshop": {
       "title": {
-        "en": "3D Scanning & Cultural Archiving Workshop",
+        "en": "Decolonizing Digital Collections",
         "de": "3D-Scanning & Kulturarchivierungs-Workshop"
       },
+      "image": "digital-collections-intensive/images/hero-video.mp4",
+      "url": {
+        "en": "https://ampllabs.org/digital-collections-intensive",
+        "de": "https://ampllabs.org/digital-collections-intensive"
+      },
       "card": {
+        "badge": {
+          "en": "Workshop",
+          "de": "Training & Workshops"
+        },
         "tags": {
-          "en": ["3D Scanning", "Cultural Archiving", "Community Workshop", "Professional Training"],
+          "en": ["3D Scanning", "Archiving", "Digital Cultural Heritage", "Professional Development"],
           "de": ["3D Scanning", "Kulturarchivierung", "Workshop"]
         },
         "desc": {
-          "en": "A hands-on intensive for cultural institutions, educators, and communities. Participants learn to digitize, archive, and reactivate cultural objects through a decolonial lens, developed through a decade of cultural collaboration and field work with Indigenous communities and cultural experts in North America, Europe, Africa and Asia.",
+          "en": "A hands-on intensive for cultural institutions, educators, and communities looking to use emerging technology, mixed reality and virtual museums for collections research and community engagement - presented through a decolonial lens by award-winning, cultural heritage researchers.",
           "de": "Praxisintensiv für Kulturinstitutionen, Pädagogen und Gemeinschaften. Photogrammetrie, AR und Open-Source-Tools — entwickelt aus einem Jahrzehnt Feldarbeit auf vier Kontinenten."
         },
         "year": {
-          "en": "Remote Or In-Person · Available globally",
+          "en": "Remote or in-person · Available globally",
           "de": "Weltweit verfügbar"
         },
         "cta": {
-          "en": "Learn More",
-          "de": "Kontakt"
+          "en": "Explore the program",
+          "de": "Programm entdecken"
         }
       }
     }
