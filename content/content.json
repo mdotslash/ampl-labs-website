@@ -335,7 +335,7 @@
       },
       "submit": { "en": "Send message", "de": "Nachricht senden" },
       "sending": { "en": "Sending...", "de": "Wird gesendet..." },
-      "success": { "en": "✓ Message sent. We’ll be in touch.", "de": "✓ Nachricht gesendet. Wir melden uns bald." },
+      "success": { "en": "Thanks for reaching out. Your message has been submitted.", "de": "✓ Nachricht gesendet. Wir melden uns bald." },
       "error": { "en": "Please confirm your name, email, and message fields are correct.", "de": "Bitte füllen Sie Name, E-Mail und Nachricht aus." },
       "options": {
         "commission": { "en": "Commission / New project", "de": "Auftrag / Neues Projekt" },
