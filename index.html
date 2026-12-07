@@ -1796,6 +1796,7 @@ document.getElementById('contact-form').addEventListener('submit', function(e) {
   status.textContent = getContentValue(SITE_CONTENT, 'contact.form.success', lang);
 
   this.reset();
+  formLoadedAt.value = Date.now().toString();
 
   btn.style.opacity = '';
   btn.disabled = false;
