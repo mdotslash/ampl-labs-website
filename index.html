@@ -1180,6 +1180,7 @@ a.case-cta-btn {
         novalidate
       >
         <input type="text" name="website" style="display:none">
+        <input type="hidden" name="form_loaded_at" id="form-loaded-at">
 
         <div class="form-row">
           <div class="form-group">
@@ -1216,6 +1217,7 @@ a.case-cta-btn {
 
         <p class="form-privacy"><span data-i18n="contact.form.privacy"></span> <a href="./privacy.html" data-i18n="footer.privacy"></a>.</p>
         <input type="hidden" name="_language" id="form-lang" value="en">
+      
 
         <button class="btn-primary" type="submit" style="align-self:flex-start" data-i18n="contact.form.submit"></button>
         <div id="form-status"></div>  
@@ -1478,6 +1480,13 @@ const LEAD_ENDPOINT = "https://script.google.com/macros/s/AKfycbzEk0JfGVptueH681
 
 let activeCaseStudyId = null;
 
+// Form Loaded Check
+
+const formLoadedAt = document.getElementById("form-loaded-at");
+
+if (formLoadedAt) {
+  formLoadedAt.value = Date.now().toString();
+}
 
 // ─── MOBILE MENU SET UP ───
 
