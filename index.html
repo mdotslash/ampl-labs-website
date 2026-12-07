@@ -750,7 +750,11 @@ a.case-cta-btn {
   #modal-status { padding: 12px 16px; border: 1px solid var(--border); display: none; }
   #modal-status.success { display: block; border-color: rgba(100,220,130,0.3); color: #64dc82; }
   #modal-status.error { display: block; border-color: rgba(232,80,80,0.3); color: #e85050; }
+  
+  /* honeypot modal styling */
+  .honeypot { position: absolute;  left: -10000px;  width: 1px;  height: 1px;  overflow: hidden; }
 
+  
   #contact { background: #090909; }
   .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; margin-top: 16px; align-items: start; }
   .contact-lede { line-height: 1.75; opacity: 0.65; margin-bottom: 32px; }
@@ -926,7 +930,7 @@ a.case-cta-btn {
 
     <form class="modal-form" id="modal-form" novalidate>
       <input class="modal-input" type="email" name="email" placeholder="your@email.com" required>
-
+      <input type="text" name="website" tabindex="-1"  autocomplete="off"  aria-hidden="true"  class="honeypot">
       <input type="hidden" name="case_study_id" id="case-study-id" value="">
       <input type="hidden" name="_language" id="modal-lang" value="en">
 
@@ -1636,6 +1640,7 @@ document.getElementById('modal-form').addEventListener('submit', async function(
   const status = document.getElementById('modal-status');
   const lang = document.documentElement.getAttribute('data-lang') || 'en';
   const email = this.querySelector('input[name="email"]').value.trim();
+  const website = this.querySelector('input[name="website"]').value;
   const caseStudyId = document.getElementById('case-study-id').value;
 
   if (!email || !caseStudyId) {
@@ -1657,7 +1662,8 @@ document.getElementById('modal-form').addEventListener('submit', async function(
       body: JSON.stringify({
         email,
         caseStudyId,
-        lang
+        lang,
+        website
       })
     });
 
